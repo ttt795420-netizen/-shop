@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BewPaKorn SHOP</title>
+  <style>
+    body { font-family: sans-serif; margin: 0; background: #f9f9f9; }
+    header { background: #222; color: white; padding: 1rem; text-align: center; }
+    .container { padding: 1rem; }
+    .product { background: white; padding: 1rem; margin-bottom: 1rem; border-radius: 12px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    .btn { display: inline-block; background: #28a745; color: white; padding: 0.5rem 1rem; border-radius: 8px; text-decoration: none; cursor: pointer; }
+    .btn:disabled { background: #aaa; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <header>BewPaKorn SHOP</header>
+  <div class="container">
+    
+    <div class="product">
+      <h2>เสื้อยืด BewPaKorn</h2>
+      <p>ราคา: 250 บาท</p>
+      <p>คงเหลือ: <span id="stock1">5</span> ชิ้น</p>
+      <button id="buy1" class="btn" onclick="buyItem(1)">สั่งซื้อ</button>
+    </div>
+
+    <div class="product">
+      <h2>หมวก BewPaKorn</h2>
+      <p>ราคา: 150 บาท</p>
+      <p>คงเหลือ: <span id="stock2">2</span> ชิ้น</p>
+      <button id="buy2" class="btn" onclick="buyItem(2)">สั่งซื้อ</button>
+    </div>
+
+  </div>
+
+  <script>
+    // สต็อกสินค้า
+    let stock = {
+      1: 5, // เสื้อยืด
+      2: 2  // หมวก
+    };
+
+    function buyItem(id) {
+      if (stock[id] > 0) {
+        stock[id]--; // ลดจำนวนลง
+        document.getElementById("stock"+id).innerText = stock[id];
+        
+        alert("คุณสั่งซื้อสินค้าเรียบร้อย! เหลือ " + stock[id] + " ชิ้น");
+
+        if (stock[id] <= 0) {
+          document.getElementById("buy"+id).disabled = true;
+          document.getElementById("buy"+id).innerText = "สินค้าหมด";
+        }
+      }
+    }
+  </script>
+</body>
+</html>
